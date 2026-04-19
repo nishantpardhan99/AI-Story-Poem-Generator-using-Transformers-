@@ -1,0 +1,23 @@
+import streamlit as st
+from generator import generate_text
+
+st.set_page_config(page_title="AI Story & Poem Generator", layout="centered")
+
+st.title("🧠 AI Story & Poem Generator")
+
+st.write("Enter a topic and let AI generate content for you!")
+
+# Input
+topic = st.text_input("Enter Topic:")
+
+mode = st.selectbox("Choose Type:", ["Story", "Poem"])
+
+if st.button("Generate"):
+    if topic:
+        with st.spinner("Generating..."):
+            output = generate_text(topic, mode)
+
+        st.subheader("✨ Generated Output:")
+        st.write(output)
+    else:
+        st.warning("Please enter a topic!")
